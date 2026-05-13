@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #0a0a0a;
+  --bg2:     #0f0f0f;
+  --surface: #161616;
+  --border:  rgba(255,255,255,0.07);
+  --border-h:rgba(255,255,255,0.16);
+  --text:    #ede9e1;
+  --muted:   rgba(237,233,225,0.42);
+  --accent:  #d4cfc7;      /* warm off-white / beige accent */
+  --accent2: #8a8680;      /* mid grey */
+  --accent3: #c2bdb5;      /* light warm grey */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ── Cursor ─────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width .3s, height .3s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(212,207,199,.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .3s, height .3s, border-color .3s;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 54px; height: 54px;
+  border-color: rgba(212,207,199,.65);
+}
+
+/* ── Noise overlay ───────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Grid guide lines ────────────────────── */
+.grid-line {
+  position: fixed; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Reveal animation ────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .85s ease, transform .85s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Scroll hint ─────────────────────────── */
+@keyframes scrollPulse {
+  0%,100% { opacity: .3; }
+  50%      { opacity: 1; }
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollPulse 2.2s infinite;
+}
+
+/* ── Clip-path buttons ───────────────────── */
+.btn-clip {
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+
+/* ── Glass liquid hero card ──────────────── */
+@keyframes liquidShift {
+  0%   { border-radius: 38% 62% 55% 45% / 48% 44% 56% 52%; }
+  25%  { border-radius: 54% 46% 38% 62% / 56% 52% 48% 44%; }
+  50%  { border-radius: 62% 38% 46% 54% / 44% 56% 44% 56%; }
+  75%  { border-radius: 46% 54% 62% 38% / 52% 44% 56% 48%; }
+  100% { border-radius: 38% 62% 55% 45% / 48% 44% 56% 52%; }
+}
+
+.glass-blob {
+  animation: liquidShift 9s ease-in-out infinite;
+  filter: blur(42px);
+  opacity: .13;
+}
+
+.glass-card {
+  background: rgba(255,255,255,.042);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 32px 80px rgba(0,0,0,.55);
+}
+
+/* ── Project card hover ──────────────────── */
+.project-card-hover {
+  transition: background .35s, transform .3s;
+}
+.project-card-hover:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+/* ── Skill tag ───────────────────────────── */
+.skill-tag {
+  transition: border-color .22s, color .22s;
+}
+.skill-tag:hover {
+  border-color: var(--accent3);
+  color: var(--accent);
+}
+
+/* ── Contact link ────────────────────────── */
+.contact-link-row {
+  transition: padding-left .28s, color .28s;
+}
+.contact-link-row:hover {
+  padding-left: 1rem;
+  color: var(--accent);
+}
+
+/* ── Section label pseudo line ───────────── */
+.section-label-line::after {
+  content: '';
+  display: inline-block;
+  width: 44px; height: 1px;
+  background: var(--border-h);
+  margin-left: 1rem;
+  vertical-align: middle;
+}
