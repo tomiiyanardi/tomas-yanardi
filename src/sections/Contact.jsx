@@ -11,7 +11,7 @@ export default function Contact() {
     setIsSubmitting(true);
 
     const formData = new FormData(e.target);
-    // REEMPLAZA ESTO CON LA CLAVE QUE TE LLEGÓ AL CORREO DE WEB3FORMS
+    // Tu Access Key real de Web3Forms
     formData.append("access_key", "5f6c2ca0-1131-4a4f-86db-c4af0211544b"); 
 
     try {
@@ -69,15 +69,27 @@ export default function Contact() {
 
             <div className="flex flex-col mt-auto border-t border-white/5">
               {[
-                { label: 'tomasyanardi@gmail.com', sub: 'email →', link: 'mailto:tomasyanardi@gmail.com' },
-                { label: 'LinkedIn', sub: 'red profesional →', link: 'https://linkedin.com/in/tomiiyanardi' },
-                { label: 'GitHub', sub: 'repositorios →', link: 'www.linkedin.com/in/tomas-yanardi' }
+                { 
+                  label: 'tomasyanardi@gmail.com', 
+                  sub: 'email →', 
+                  link: 'mailto:tomasyanardi@gmail.com' 
+                },
+                { 
+                  label: 'LinkedIn', 
+                  sub: 'red profesional →', 
+                  link: 'https://www.linkedin.com/in/tomas-yanardi/' 
+                },
+                { 
+                  label: 'GitHub', 
+                  sub: 'repositorios →', 
+                  link: 'https://github.com/tomiiyanardi' 
+                }
               ].map((item, i) => (
                 <a 
                   key={i} 
                   href={item.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                  target={item.link.startsWith('mailto:') ? "_self" : "_blank"}
+                  rel={item.link.startsWith('mailto:') ? "" : "noopener noreferrer"}
                   className="flex items-center justify-between py-5 md:py-6 border-b border-white/5 text-[0.85rem] md:text-[0.95rem] text-[#f0ece4]/70 hover:text-white transition-all duration-300 group"
                 >
                   <span className="transform group-hover:translate-x-2 transition-transform duration-300">
