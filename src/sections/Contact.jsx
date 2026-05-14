@@ -70,8 +70,8 @@ export default function Contact() {
             <div className="flex flex-col mt-auto border-t border-white/5">
               {[
                 { label: 'tomasyanardi@gmail.com', sub: 'email →', link: 'mailto:tomasyanardi@gmail.com' },
-                { label: 'LinkedIn', sub: 'red profesional →', link: 'https://linkedin.com/in/tu-perfil' },
-                { label: 'GitHub', sub: 'repositorios →', link: 'https://github.com/tu-usuario' }
+                { label: 'LinkedIn', sub: 'red profesional →', link: 'https://linkedin.com/in/tomiiyanardi' },
+                { label: 'GitHub', sub: 'repositorios →', link: 'www.linkedin.com/in/tomas-yanardi' }
               ].map((item, i) => (
                 <a 
                   key={i} 
