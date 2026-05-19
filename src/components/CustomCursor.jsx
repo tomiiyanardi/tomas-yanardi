@@ -1,52 +1,63 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react'
 
 export default function CustomCursor() {
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-  const [isHovering, setIsHovering] = useState(false);
+  const dotRef  = useRef(null)
+  const ringRef = useRef(null)
+  const pos     = useRef({ mx: 0, my: 0, rx: 0, ry: 0 })
+  const rafRef  = useRef(null)
+  
+  // Estado para saber si es un dispositivo táctil
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
 
   useEffect(() => {
-    const updateMousePosition = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    
-    const handleMouseOver = (e) => {
-      if (e.target.tagName.toLowerCase() === 'a' || e.target.tagName.toLowerCase() === 'button') {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
-    };
+    // Verificamos si el dispositivo principal es táctil (celulares, tablets)
+    const isTouch = window.matchMedia('(pointer: coarse)').matches
+    setIsTouchDevice(isTouch)
 
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
-    
+    // Si es táctil, salimos del useEffect temprano y no ejecutamos animaciones
+    if (isTouch) return
+
+    const onMove = (e) => {
+      pos.current.mx = e.clientX
+      pos.current.my = e.clientY
+    }
+    document.addEventListener('mousemove', onMove)
+
+    const animate = () => {
+      const { mx, my } = pos.current
+      let { rx, ry } = pos.current
+
+      if (dotRef.current) {
+        dotRef.current.style.left = mx + 'px'
+        dotRef.current.style.top  = my + 'px'
+      }
+      rx += (mx - rx) * 0.14
+      ry += (my - ry) * 0.14
+      pos.current.rx = rx
+      pos.current.ry = ry
+      
+      if (ringRef.current) {
+        ringRef.current.style.left = rx + 'px'
+        ringRef.current.style.top  = ry + 'px'
+      }
+      rafRef.current = requestAnimationFrame(animate)
+    }
+    rafRef.current = requestAnimationFrame(animate)
+
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
-    };
-  }, []);
+      document.removeEventListener('mousemove', onMove)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
+
+  // Si es dispositivo táctil, no renderizamos absolutamente nada en el DOM
+  if (isTouchDevice) return null
 
   return (
     <>
-      {/* Punto central */}
-      <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-brutal-accent rounded-full pointer-events-none z-[9999] mix-blend-difference"
-        animate={{ x: mousePosition.x - 4, y: mousePosition.y - 4 }}
-        transition={{ type: 'tween', ease: 'backOut', duration: 0.1 }}
-      />
-      {/* Anillo exterior animado */}
-      <motion.div
-        className="fixed top-0 left-0 border rounded-full pointer-events-none z-[9998]"
-        animate={{ 
-          x: mousePosition.x - (isHovering ? 28 : 18), 
-          y: mousePosition.y - (isHovering ? 28 : 18),
-          width: isHovering ? 56 : 36,
-          height: isHovering ? 56 : 36,
-          borderColor: isHovering ? 'rgba(200,240,96,0.7)' : 'rgba(200,240,96,0.4)'
-        }}
-        transition={{ type: 'spring', stiffness: 150, damping: 15, mass: 0.5 }}
-      />
+      {/* Opcional: Agregamos clases hidden y md:block por precaución extra usando CSS (Tailwind) */}
+      <div className="cursor hidden md:block" ref={dotRef} />
+      <div className="cursor-ring hidden md:block" ref={ringRef} />
     </>
-  );
+  )
 }

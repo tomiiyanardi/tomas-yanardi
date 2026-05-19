@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/7 px-16 py-6 flex items-center justify-between">
       <span className="font-mono text-[0.65rem] tracking-wide text-[var(--muted)]">
-        © 2025 — Todos los derechos reservados
+        © 2026 
       </span>
       <a
         href="#home"
