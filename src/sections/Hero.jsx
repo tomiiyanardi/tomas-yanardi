@@ -3,12 +3,18 @@ import { LazyMotion, domAnimation, m, useMotionValue, useReducedMotion, useScrol
 import './Hero.css'
 
 function CodeObject({ progress }) {
+  const panelRef = useRef(null)
+  const { scrollYProgress: panelExit } = useScroll({
+    target: panelRef,
+    offset: ['start 50%', 'start 100px'],
+  })
+  const mobileOpacity = useTransform(panelExit, [0, 1], [1, 0])
   const reduceMotion = useReducedMotion()
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const tiltX = useSpring(pointerX, { stiffness: 135, damping: 19 })
   const tiltY = useSpring(pointerY, { stiffness: 135, damping: 19 })
-  const travel = useTransform(progress, [0, 0.85], [0, 160])
+  const travel = useTransform(progress, [0, 0.85], ['0px', '160px'])
   const rotateX = useTransform(progress, [0, 0.82], [10, -8])
   const rotateY = useTransform(progress, [0, 0.82], [-18, 32])
   const rotateZ = useTransform(progress, [0, 0.85], [-7, 12])
@@ -27,11 +33,12 @@ function CodeObject({ progress }) {
   }
 
   return (
-    <div className="hero-code" aria-hidden="true" onPointerMove={tiltToPointer} onPointerLeave={resetTilt}>
+    <m.div ref={panelRef} className="hero-code" aria-hidden="true" style={{ '--mobile-opacity': mobileOpacity }}
+      onPointerMove={tiltToPointer} onPointerLeave={resetTilt}>
       <div className="hero-code__ground" />
       <m.div
         className="hero-code__rig"
-        style={reduceMotion ? undefined : { y: travel, rotateX, rotateY, rotateZ, opacity }}
+        style={reduceMotion ? undefined : { '--code-travel': travel, '--code-opacity': opacity, rotateX, rotateY, rotateZ }}
       >
         <m.div className="hero-code__tilt" style={reduceMotion ? undefined : { rotateX: tiltX, rotateY: tiltY }}>
           <div className="hero-code__float">
@@ -55,7 +62,7 @@ function CodeObject({ progress }) {
           </div>
         </m.div>
       </m.div>
-    </div>
+    </m.div>
   )
 }
 

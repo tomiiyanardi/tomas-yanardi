@@ -1,6 +1,7 @@
 import Hero from './sections/Hero.jsx'
 import Projects from './sections/Projects.jsx'
 import Contact from './sections/Contact.jsx'
+import SiteHeader from './sections/SiteHeader.jsx'
 
 const profileLinks = {
   github: 'https://github.com/tomiiyanardi',
@@ -11,26 +12,14 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Saltar al contenido</a>
-      <header className="site-header" id="home">
-        <div className="shell site-header__inner">
-          <a className="wordmark" href="#home" aria-label="Tomás Yanardi, inicio">
-            <span className="wordmark__mark" aria-hidden="true">T</span>
-            <span>Tomás Yanardi</span>
-          </a>
-          <nav aria-label="Navegación principal">
-            <a href="#projects">Proyectos</a>
-            <a href="#about">Sobre mí</a>
-            <a href="#contact">Contacto</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader links={profileLinks} />
 
       <main id="main">
         <Hero github={profileLinks.github} />
 
         <Projects />
 
-        <section className="about" id="about" aria-labelledby="about-title">
+        <section className="about" id="about" tabIndex={-1} aria-labelledby="about-title">
           <div className="shell about__inner">
             <h2 id="about-title">Sobre mí</h2>
             <div className="about__content">

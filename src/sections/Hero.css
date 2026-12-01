@@ -77,6 +77,8 @@
 
 .hero-code__rig {
   position: relative;
+  translate: 0 var(--code-travel, 0px);
+  opacity: var(--code-opacity, 1);
   transform: rotateX(10deg) rotateY(-18deg) rotateZ(-7deg);
 }
 
@@ -152,7 +154,7 @@
 }
 
 @media (max-width: 760px) {
-  .hero { background-position: 13vw 24svh; }
+  .hero { background: radial-gradient(ellipse at 77% 72%, #ebdcc5, transparent 51%); }
   .hero__layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -163,10 +165,12 @@
   .hero__description { margin-top: 19px; }
   .hero__actions { margin-top: 16px; }
   .hero-code {
-    width: min(calc(100% - 22px), 450px);
+    width: min(calc(100% - 26px), 450px);
     min-height: clamp(200px, 32svh, 280px);
     margin-inline: auto;
+    opacity: var(--mobile-opacity, 1);
   }
+  .hero-code__rig { translate: none; opacity: 1; }
   .hero-code__snippet { font-size: clamp(.61rem, 2.55vw, .87rem); padding-block: 16px 19px; }
   .hero-code__layer--back { transform: translate3d(12px, 14px, -45px) rotateZ(6deg); }
   .hero-code__layer--middle { transform: translate3d(7px, 6px, -25px) rotateZ(3deg); }

@@ -27,7 +27,7 @@ export default function Contact({ links }) {
   }
 
   return (
-    <section className="shell contact" id="contact" aria-labelledby="contact-title">
+    <section className="shell contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
       <div className="contact__intro">
         <h2 id="contact-title">Contacto</h2>
         <p>Estoy abierto a oportunidades de desarrollo de software y análisis funcional.</p>

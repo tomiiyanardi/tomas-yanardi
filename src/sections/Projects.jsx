@@ -30,7 +30,7 @@ const otherProjects = [
 
 export default function Projects() {
   return (
-    <section className="shell work" id="projects" aria-labelledby="projects-title">
+    <section className="shell work" id="projects" tabIndex={-1} aria-labelledby="projects-title">
       <h2 id="projects-title" className="work__title">Proyectos</h2>
 
       <article className="work-feature" id="curva-uno" aria-labelledby="curva-uno-title">
